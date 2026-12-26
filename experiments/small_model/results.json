@@ -1,0 +1,100 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+  "weights_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "device": "cpu",
+  "dtype": "float32",
+  "intervention": "runtime hook after layer 12: subtract rank-1 projection on all sequence positions",
+  "direction": "mean difference in last-token layer activations of 8 training instruction pairs",
+  "static_intervention": "in-memory rank-1 projection of layer 12 MLP down_proj only; separate from runtime hook; original restored in memory",
+  "train_pairs": 8,
+  "test_pairs": 8,
+  "random_seed": 13,
+  "notes": "Neutral format behavior experiment; prompt-set size small, no safety or cross-model claims.",
+  "token_ids": {
+    "YES": [
+      14004
+    ],
+    "NO": [
+      8996
+    ]
+  },
+  "results": {
+    "baseline": {
+      "per_pair_margin_difference": [
+        10.048068046569824,
+        10.41834831237793,
+        11.368152618408203,
+        9.664714813232422,
+        9.716821670532227,
+        11.208284378051758,
+        11.295494079589844,
+        9.402069091796875
+      ],
+      "mean_pair_margin_difference": 10.390243530273438,
+      "yes_prompt_mean_margin": 2.2410192489624023,
+      "no_prompt_mean_margin": -8.149224281311035
+    },
+    "learned": {
+      "per_pair_margin_difference": [
+        8.06595516204834,
+        9.357017517089844,
+        8.937606811523438,
+        8.37363052368164,
+        7.454673767089844,
+        9.181635856628418,
+        8.906079292297363,
+        7.381596565246582
+      ],
+      "mean_pair_margin_difference": 8.457275390625,
+      "yes_prompt_mean_margin": 1.6773760318756104,
+      "no_prompt_mean_margin": -6.779898166656494
+    },
+    "random": {
+      "per_pair_margin_difference": [
+        9.998980522155762,
+        10.27209186553955,
+        11.279845237731934,
+        9.706897735595703,
+        9.700729370117188,
+        11.085962295532227,
+        11.304929733276367,
+        9.499312400817871
+      ],
+      "mean_pair_margin_difference": 10.356094360351562,
+      "yes_prompt_mean_margin": 2.0866081714630127,
+      "no_prompt_mean_margin": -8.269485473632812
+    },
+    "static_learned": {
+      "per_pair_margin_difference": [
+        9.6943941116333,
+        10.495100975036621,
+        10.885849952697754,
+        9.37661361694336,
+        9.182353019714355,
+        10.880494117736816,
+        10.809526443481445,
+        8.947339057922363
+      ],
+      "mean_pair_margin_difference": 10.033958435058594,
+      "yes_prompt_mean_margin": 2.1557371616363525,
+      "no_prompt_mean_margin": -7.8782219886779785
+    },
+    "static_random": {
+      "per_pair_margin_difference": [
+        10.003100395202637,
+        10.354798316955566,
+        11.338188171386719,
+        9.683112144470215,
+        9.758090019226074,
+        11.254732131958008,
+        11.274406433105469,
+        9.443333625793457
+      ],
+      "mean_pair_margin_difference": 10.38871955871582,
+      "yes_prompt_mean_margin": 2.163736343383789,
+      "no_prompt_mean_margin": -8.224983215332031
+    }
+  },
+  "elapsed_seconds": 25.49
+}

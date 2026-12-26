@@ -1,0 +1,8 @@
+Artificial intelligence is transforming many industries, from healthcare and education to manufacturing.
+Beijing is the capital of China, with a history spanning more than three thousand years.
+Quantum computers exploit superposition and entanglement to achieve exponential speedups on certain tasks.
+Photosynthesis is the process by which green plants convert sunlight, water, and carbon dioxide into energy.
+Modern operating systems use virtual memory to isolate process address spaces and manage physical RAM efficiently.
+Climate change has increased the frequency of extreme weather events, accelerating the global shift to renewable energy.
+Black tea is fully oxidized with a rich flavor, whereas green tea is unoxidized and retains more natural polyphenols.
+Good modular architecture in software engineering reduces coupling and improves long-term maintainability.
