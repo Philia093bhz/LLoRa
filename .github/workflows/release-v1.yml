@@ -1,0 +1,24 @@
+name: Publish LLoRa v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Philia093bhz/LLoRa'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cp data/artifacts/all_orth_r4_global.safetensors release/
+          (cd release && sha256sum -c SHA256SUMS)
+          gh release create v1.0.0 --target "$GITHUB_SHA" --title 'LLoRa 1.0.0' --notes-file RELEASE.md release/feature-direction-ablation-v2.zip release/all_orth_r4_global.safetensors release/SHA256SUMS
+          gh release view v1.0.0 --json assets,isDraft,url | jq -e 'select(.isDraft == false and (.assets | length) == 3)'
